@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="BillEasy Privacy Policy - How we handle your data" />
+  <meta name="description" content="BillEasy Privacy Policy - How we collect, sync, and protect your data on Android and Windows Desktop." />
   <title>BillEasy — Privacy Policy</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -17,7 +17,7 @@
     }
 
     .container {
-      max-width: 720px;
+      max-width: 760px;
       margin: 0 auto;
     }
 
@@ -74,7 +74,7 @@
 
     /* Sections */
     section {
-      margin-bottom: 36px;
+      margin-bottom: 28px;
       background: #1a1a1a;
       border: 1px solid #2a2a2a;
       border-radius: 16px;
@@ -88,6 +88,13 @@
       margin-bottom: 14px;
       padding-bottom: 10px;
       border-bottom: 1px solid #2a2a2a;
+    }
+
+    h3 {
+      font-size: 14px;
+      font-weight: 700;
+      color: #e8e8e8;
+      margin: 16px 0 6px;
     }
 
     p {
@@ -112,6 +119,13 @@
 
     strong { color: #e8e8e8; }
 
+    a {
+      color: #FFFF00;
+      text-decoration: none;
+    }
+
+    a:hover { text-decoration: underline; }
+
     .highlight-box {
       background: rgba(255, 255, 0, 0.06);
       border: 1px solid rgba(255, 255, 0, 0.2);
@@ -133,16 +147,13 @@
       border-radius: 12px;
       padding: 20px;
       text-align: center;
+      margin-top: 12px;
     }
 
     .contact-box a {
-      color: #FFFF00;
-      text-decoration: none;
       font-weight: 700;
       font-size: 15px;
     }
-
-    .contact-box a:hover { text-decoration: underline; }
 
     /* Footer */
     footer {
@@ -150,7 +161,11 @@
       padding-top: 32px;
       border-top: 1px solid #2a2a2a;
       font-size: 12px;
-      color: #555;
+      color: #666;
+    }
+
+    footer a {
+      color: #aaa;
     }
 
     @media (max-width: 480px) {
@@ -169,64 +184,84 @@
         <div class="logo-text">BILL<span>EASY</span></div>
       </div>
       <h1>Privacy Policy</h1>
-      <p style="color:#888; margin-top:8px;">Mobile Billing &amp; Inventory App</p>
-      <span class="updated">Last Updated: August 16, 2026</span>
+      <p style="color:#888; margin-top:8px;">Retail Billing, GST/VAT, Inventory &amp; POS App (Android &amp; Windows Desktop)</p>
+      <span class="updated">Last Updated: December 27, 2026</span>
     </div>
 
     <!-- Overview -->
     <section>
       <h2>📋 Overview</h2>
       <div class="highlight-box">
-        <p>🔒 BillEasy is designed with privacy first. Your business data stays on YOUR device. We do not sell, rent, or share your data with any third parties.</p>
+        <p>🔒 BillEasy respects your privacy. We do not sell or rent your business, customer, or sales data to any third parties — ever.</p>
       </div>
-      <p>This Privacy Policy explains how BillEasy ("we", "our", or "the App") collects, uses, and protects information when you use our mobile application available on Google Play Store.</p>
+      <p>This Privacy Policy explains how <strong>BillEasy</strong> ("we", "our", or "the App") collects, stores, processes, and protects information when you use the BillEasy Android application (available on Google Play Store) and the BillEasy Windows Desktop application (<code>.exe</code>).</p>
     </section>
 
     <!-- Data We Collect -->
     <section>
-      <h2>📦 Information We Collect</h2>
+      <h2>📦 Information We Collect &amp; How It Is Used</h2>
 
-      <p><strong>1. Local Device Data (Stored only on your device)</strong></p>
+      <h3>1. Local Business &amp; Account Data (Stored on Your Device)</h3>
       <ul>
-        <li>Shop profile: name, address, GST number</li>
-        <li>Products, categories, and inventory records</li>
-        <li>Customer names, phone numbers, and purchase history</li>
-        <li>Bills, invoices, and payment records</li>
-        <li>Supplier contacts and purchase orders</li>
-        <li>Business expenses and payroll records</li>
-        <li>App settings and preferences</li>
+        <li>Shop profile: shop name, address, country, state, city, currency, tax label (GST/VAT/Sales Tax), tax ID, and logo</li>
+        <li>Products, categories, barcodes, pricing, tax slabs, units, stock quantities, and stock movement logs</li>
+        <li>Customer names, phone numbers, billing history, and credit (udhari) balances</li>
+        <li>Bills, invoices, payment modes, returns, and notes</li>
+        <li>Supplier contacts, purchase orders, payable balances, business expenses, and staff payroll records</li>
+        <li>Printer configuration (Bluetooth / USB thermal &amp; A4), barcode label settings, and app preferences</li>
       </ul>
-      <p style="margin-top:12px;">All of the above is stored in an <strong>encrypted SQLite database on your device</strong>. We have zero access to this data.</p>
+      <p>Your working records are stored locally in an <strong>on-device SQLite database</strong> (and IndexedDB/SQLite storage on Desktop) so billing stays fast and reliable. Passwords are stored as cryptographic hashes rather than plain text.</p>
 
-      <p style="margin-top:16px;"><strong>2. Cloud Backup Data (Optional — only if you use backup feature)</strong></p>
-      <p>If you choose to use the Cloud Backup feature, a snapshot of your shop data is uploaded to <strong>Google Firebase</strong>. This data is:</p>
+      <h3>2. Cloud Sync, Backup &amp; Multi-User Data (Google Firebase)</h3>
+      <p>To support account sign-in, cloud backup/restore, real-time sync between Mobile and Windows Desktop, subscription verification, and multi-user staff access, BillEasy uses <strong>Google Firebase (Authentication &amp; Cloud Firestore)</strong>. Data stored includes:</p>
       <ul>
-        <li>Identified by your mobile number (used as a lookup key only)</li>
-        <li>Encrypted in transit using HTTPS</li>
-        <li>Never accessed by BillEasy team for any purpose</li>
-        <li>Deletable at any time via More → Delete Account</li>
+        <li>Account lookup records: mobile number, shop ID, role (owner/staff), permissions, platform, app version, and last-active timestamp</li>
+        <li>Subscription status: plan tier (Free / Basic / Pro), expiry date, extra staff slots, and welcome offer eligibility</li>
+        <li>Shop backup snapshots (products, bills, customers, suppliers, expenses, payroll, settings, and AI memory data) encrypted in transit over HTTPS</li>
+        <li>Single-device session lock metadata (<code>active_session</code>): temporary session token, device name, device type (Mobile or Desktop), and login timestamp used to enforce <strong>1 active device per user account</strong></li>
+      </ul>
+      <p>Account and shop backups are never sold or shared for marketing. You can delete your account and cloud backup at any time via <strong>More → Delete Account</strong>.</p>
+
+      <h3>3. Encrypted Desktop QR Pairing</h3>
+      <p>When you link BillEasy Windows Desktop (<code>.exe</code>) by scanning the QR code from your mobile app:</p>
+      <ul>
+        <li>The PC generates a temporary 256-bit <strong>AES-GCM encryption key</strong> stored <strong>only inside the QR code</strong> (never uploaded to Firebase)</li>
+        <li>Your mobile app encrypts the session handoff payload before sending it through a short-lived Firestore pairing record (2-minute expiry)</li>
+        <li>The pairing record is automatically deleted immediately once claimed by your PC</li>
       </ul>
 
-      <p style="margin-top:16px;"><strong>3. Advertising Data (Google AdMob — Free users only)</strong></p>
-      <p>The free version displays ads served by <strong>Google AdMob</strong>. AdMob may collect:</p>
+      <h3>4. AI Copilot (Online Voice &amp; Text Assistant)</h3>
+      <p>If you choose to use the optional <strong>BillEasy AI Copilot</strong> (available online only):</p>
       <ul>
-        <li>Advertising ID (anonymized device identifier)</li>
-        <li>Approximate location (country/region level)</li>
-        <li>App usage signals for ad relevance</li>
+        <li>Voice commands may be transcribed via speech-to-text services (on-device/OS speech engine or configured online transcription API)</li>
+        <li>Your typed/transcribed prompt and only the relevant shop context needed to answer your question (such as matching product names, sales totals, or customer dues) are sent securely over HTTPS to our configured AI inference providers (such as Groq, Gemini, or our hosted Qwen server)</li>
+        <li>Please avoid sharing sensitive personal details (like card numbers, OTPs, or government IDs) inside AI chat prompts</li>
       </ul>
-      <p>This data is governed by <a href="https://policies.google.com/privacy" style="color:#FFFF00;">Google's Privacy Policy</a>. Upgrading to a paid plan removes all ads.</p>
+
+      <h3>5. Payment &amp; Subscription Data</h3>
+      <p>Paid plans (Basic, Pro, and Extra Staff/User Slots) are processed through third-party payment gateways such as <strong>Razorpay</strong> or <strong>Cashfree</strong> (and/or Google Play Billing where applicable). BillEasy does <strong>not</strong> collect or store your full debit/credit card numbers, CVV, UPI PINs, or bank passwords. Payment providers handle financial details under their own privacy policies.</p>
+
+      <h3>6. Advertising &amp; Network Verification (Google AdMob — Free Users Only)</h3>
+      <p>The Free plan of the Android app is supported by ads served by <strong>Google AdMob</strong>. AdMob may collect:</p>
+      <ul>
+        <li>Google Advertising ID (resettable/anonymized device identifier)</li>
+        <li>Approximate location (country/region level) and basic device/ad interaction signals</li>
+      </ul>
+      <p>For Free users, the app also performs lightweight connectivity checks to verify internet access and ensure ad requests are not blocked by DNS/ad-blocker tools. Ad data is governed by <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google's Privacy Policy</a>. Upgrading to Basic or Pro removes all ads and enables offline mode.</p>
+
+      <h3>7. Country, State, City &amp; Currency Lookup</h3>
+      <p>During signup or shop settings configuration, BillEasy queries public location directory APIs (such as <code>csc.sidsworld.co.in</code> and IP-based country detection such as <code>ipwho.is</code>) to pre-fill country/state/city dropdowns and default currency.</p>
     </section>
 
-    <!-- Data We Do NOT Collect -->
+    <!-- What We Do NOT Do -->
     <section>
-      <h2>🚫 What We Do NOT Collect</h2>
+      <h2>🚫 What We Do NOT Collect or Do</h2>
       <ul>
-        <li>✅ We do <strong>not</strong> collect your personal identity (name, email, Aadhaar, PAN)</li>
-        <li>✅ We do <strong>not</strong> track your location</li>
-        <li>✅ We do <strong>not</strong> record your browsing habits</li>
-        <li>✅ We do <strong>not</strong> store your PIN or passwords on our servers</li>
-        <li>✅ We do <strong>not</strong> sell data to any third party — ever</li>
-        <li>✅ We do <strong>not</strong> use analytics SDKs to monitor your in-app behavior</li>
+        <li>✅ We do <strong>not</strong> collect government IDs (Aadhaar, PAN, passport) or personal browsing history</li>
+        <li>✅ We do <strong>not</strong> track your continuous GPS location</li>
+        <li>✅ We do <strong>not</strong> store plaintext passwords, UPI PINs, or card CVVs</li>
+        <li>✅ We do <strong>not</strong> sell or rent your customer lists, bills, or business records to advertisers or brokers</li>
+        <li>✅ We do <strong>not</strong> access your contacts, SMS inbox, or personal photos</li>
       </ul>
     </section>
 
@@ -234,53 +269,80 @@
     <section>
       <h2>📱 App Permissions Explained</h2>
       <ul>
-        <li><strong>Camera:</strong> Used only when you tap the Barcode Scanner button to scan product barcodes. Never used for photos or surveillance.</li>
-        <li><strong>Notifications:</strong> Used to send you payment reminders and billing alerts you set up. You can disable in device settings.</li>
-        <li><strong>Internet:</strong> Required for Cloud Backup, restore, and serving AdMob advertisements.</li>
-        <li><strong>Storage (Android 12 and below):</strong> Used to read/write backup archive files to your device. Not used to access personal files.</li>
+        <li><strong>Camera:</strong> Used only when you tap Scan Barcode or Link Desktop / PC (QR code pairing). Never used in the background or for surveillance.</li>
+        <li><strong>Microphone:</strong> Used only when you tap the mic button in AI Copilot for voice billing or voice queries. Never records continuously in the background.</li>
+        <li><strong>Bluetooth / Nearby Devices:</strong> Used only to connect and print receipts/barcode labels on your paired thermal or barcode printer.</li>
+        <li><strong>Notifications:</strong> Used for payment reminders, low stock/expiry alerts, vendor payment reminders, and salary day reminders. Can be turned off anytime in Settings.</li>
+        <li><strong>Internet &amp; Network State:</strong> Required for account sync, cloud backup/restore, QR pairing, AI Copilot, subscription checks, app update checks, and Free-tier ads.</li>
+        <li><strong>Storage / Files (Android 12 and below / Export):</strong> Used only when exporting or importing PDF, Excel/CSV, Tally XML, or backup files you choose to generate.</li>
       </ul>
     </section>
 
-    <!-- Data Retention -->
+    <!-- Third-Party Services -->
     <section>
-      <h2>📅 Data Retention & Deletion</h2>
-      <p>Your local data remains on your device until you uninstall the app or use the Delete Account feature.</p>
-      <p>Your cloud backup remains in Firebase until you:</p>
+      <h2>🔗 Third-Party Services We Use</h2>
       <ul>
-        <li>Use <strong>More → Delete Account</strong> within the app (deletes immediately)</li>
-        <li>Email us at the address below requesting deletion</li>
+        <li><strong>Google Firebase (Auth &amp; Firestore):</strong> Cloud sync, backup, staff lookup, single-device session locking, and version check — <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener noreferrer">Firebase Privacy</a></li>
+        <li><strong>Google AdMob:</strong> Banner/rewarded ads on Free tier — <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a></li>
+        <li><strong>Razorpay / Cashfree:</strong> Subscription payment processing — <a href="https://razorpay.com/privacy/" target="_blank" rel="noopener noreferrer">Razorpay</a> · <a href="https://www.cashfree.com/privacypolicy/" target="_blank" rel="noopener noreferrer">Cashfree</a></li>
+        <li><strong>AI Inference Providers (Groq / Gemini / BillEasy AI Server):</strong> Online AI Copilot queries only when you actively use AI features</li>
       </ul>
-      <p>We will process deletion requests within <strong>7 business days</strong>.</p>
+    </section>
+
+    <!-- Data Security -->
+    <section>
+      <h2>🛡️ Data Security</h2>
+      <ul>
+        <li>All network traffic between BillEasy, Firebase, payment gateways, and AI services uses HTTPS/TLS encryption</li>
+        <li>Account passwords are stored as hashed values; QR pairing uses ephemeral AES-256-GCM encryption</li>
+        <li>Single active device enforcement (1 Mobile OR 1 PC per user) protects accounts from unauthorized simultaneous logins</li>
+      </ul>
+      <p>While we follow strong industry practices, no electronic storage or transmission method is 100% immune to risk. Please protect your device passcode, password, and shop access.</p>
+    </section>
+
+    <!-- Retention & Deletion -->
+    <section>
+      <h2>📅 Data Retention &amp; Account Deletion</h2>
+      <p>Local data remains on your phone or PC until you clear app data, uninstall the app, or delete your account.</p>
+      <p>Cloud data remains in Firebase until you:</p>
+      <ul>
+        <li>Use <strong>More → Delete Account</strong> inside BillEasy (removes account &amp; backup data immediately), or</li>
+        <li>Email us at the address below with your registered mobile number requesting deletion</li>
+      </ul>
+      <p>Manual deletion requests are processed within <strong>7 business days</strong>. Certain minimal transaction records may be retained strictly as required by tax or payment-compliance laws.</p>
     </section>
 
     <!-- Children -->
     <section>
       <h2>👶 Children's Privacy</h2>
-      <p>BillEasy is intended for business use by adults (18+). We do not knowingly collect data from children under 13. If you believe a child has used this app, please contact us immediately.</p>
+      <p>BillEasy is designed for business owners and staff (18+). We do not knowingly collect personal information from children under 13. If you believe a child has submitted data, please contact us immediately for removal.</p>
     </section>
 
     <!-- Changes -->
     <section>
       <h2>🔄 Changes to This Policy</h2>
-      <p>We may update this Privacy Policy from time to time. We will notify you of significant changes through an in-app notification. Continued use of the app after changes means you accept the updated policy.</p>
-      <p>The "Last Updated" date at the top of this page always reflects the most recent version.</p>
+      <p>We may update this Privacy Policy as we add new features or meet regulatory requirements. Material updates will be communicated via the app or website, and the "Last Updated" date at the top will reflect the newest version.</p>
     </section>
 
     <!-- Contact -->
     <section>
       <h2>📧 Contact Us</h2>
-      <p>For any privacy questions, data deletion requests, or concerns:</p>
+      <p>For privacy questions, data deletion requests, or security concerns:</p>
       <div class="contact-box">
         <p style="margin-bottom:8px; color:#888; font-size:13px;">Send us an email at</p>
         <a href="mailto:vishwabalamurugan2002@gmail.com">vishwabalamurugan2002@gmail.com</a>
-        <p style="margin-top:8px; color:#888; font-size:12px;">We respond within 24 hours</p>
+        <p style="margin-top:8px; color:#888; font-size:12px;">We typically respond within 24–48 business hours</p>
       </div>
     </section>
 
     <!-- Footer -->
     <footer>
       <p>© 2026 BillEasy · All rights reserved</p>
-      <p style="margin-top:4px;">Privacy Policy · <a href="mailto:vishwabalamurugan2002@gmail.com" style="color:#555;">Contact</a></p>
+      <p style="margin-top:6px;">
+        <a href="privacy-policy.html">Privacy Policy</a> ·
+        <a href="terms-and-conditions.html">Terms &amp; Conditions</a> ·
+        <a href="mailto:vishwabalamurugan2002@gmail.com">Contact</a>
+      </p>
     </footer>
 
   </div>
